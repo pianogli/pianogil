@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피아노길 PIANOGIL</title>
+<meta name="claude:search" content="피아노 연습 앱 피아노길의 공식 웹사이트입니다. PDF 악보 자동 인식과 연주 따라가기 기능을 소개하고, 피아노 레슨 안내와 국내 피아노 콩쿠르 일정을 돌아가는 3D 카드 회전목마로 보여 주며, Windows와 Android 앱을 내려받게 합니다. 검은 초록 바탕에 금색 선과 세리프 글씨의 고급스러운 랜딩 페이지입니다.">
+<meta name="description" content="피아노길 · PDF 악보를 인식하고 연주를 따라가는 피아노 연습 앱, 레슨 안내, 국내 피아노 콩쿠르 일정">
+<link rel="canonical" href="https://www.pianogil.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1310;--bg2:#0f1c18;--ink:#efe8d8;--mute:#a7b3ab;--gold:#d8b871;--gold2:#f3dca4;--line:#d8b87133;--card:#13231e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;font-weight:300;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif;line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(36px,5.6vw,60px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.8vw,44px)}h3{font-size:19px}
+.w{width:min(1240px,100% - 32px);margin:auto}
+.gold{background:linear-gradient(100deg,#b98f45,#f6e2ac 45%,#c79b4f 70%,#f3dca4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--gold);font-size:14px;margin-bottom:10px}
+/* 메뉴 */
+nav{position:sticky;top:0;z-index:20;background:#0a1310cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:14px 0}
+.logo{font:900 21px "Noto Serif KR",serif;text-decoration:none;margin-right:auto;display:flex;align-items:baseline;gap:8px}
+.logo small{font:500 11px "Noto Sans KR";color:var(--mute);letter-spacing:.2em}
+nav a:not(.logo){text-decoration:none;color:var(--mute);padding:8px 2px;font-size:15px;transition:color .2s}
+nav a:hover,nav a:focus-visible{color:var(--gold2)}
+/* 버튼과 눌림 반응 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;color:#1b1407;background:linear-gradient(180deg,#f6e2ac,#cfa75c);box-shadow:0 10px 30px #d8b87133,inset 0 1px 0 #fff8;border:0;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .15s,box-shadow .2s}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #d8b87188}
+.btn:hover{box-shadow:0 14px 40px #d8b87155,inset 0 1px 0 #fff8}
+.press{transition:transform .14s cubic-bezier(.3,.7,.4,1.5)}
+.press:active,.press.down{transform:scale(.95)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* 첫 화면 */
+.hero{position:relative;padding:72px 0 80px;background:radial-gradient(ellipse 70% 60% at 75% 40%,#1f3b31 0,transparent 70%),radial-gradient(ellipse 50% 50% at 10% 90%,#2a2312 0,transparent 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.hero p{font-size:18px;color:var(--mute);max-width:32em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.art{border-radius:22px;padding:20px;background:linear-gradient(160deg,#fbf6ea,#efe5cf);box-shadow:0 40px 80px #000a,0 0 0 1px #fff3 inset;transform:perspective(1200px) rotateY(-8deg) rotateX(4deg);transition:transform .6s}
+.art:hover{transform:perspective(1200px) rotateY(-2deg) rotateX(1deg)}
+.art svg{width:100%;height:auto;display:block}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:40em;margin-bottom:40px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:linear-gradient(180deg,#152822,#101d19);border:1px solid var(--line);border-radius:20px;padding:30px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#d8b87177}
+.card b{display:block;font:700 28px "Noto Serif KR",serif;margin-bottom:8px}
+.card p{color:var(--mute);margin:0}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;counter-reset:s}
+ol li{counter-increment:s;border-top:1px solid var(--gold);padding-top:18px;color:var(--mute)}
+ol li h3{color:var(--ink)}
+ol li::before{content:counter(s);display:block;font:900 46px "Noto Serif KR",serif;color:var(--gold);line-height:1.2}
+.note{border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:28px;color:var(--mute);background:#0f1c18}
+.note b{color:var(--gold2);font-weight:500}
+/* 콩쿠르 3D 회전 */
+#news{background:radial-gradient(ellipse 80% 60% at 50% 45%,#1d342c 0,var(--bg) 70%);overflow:hidden}
+.stage{position:relative;height:440px;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;margin-top:10px}
+.stage.drag{cursor:grabbing}
+.ring{position:absolute;left:50%;top:40px;width:0;height:0;transform-style:preserve-3d}
+.tile{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:330px;border-radius:24px;padding:22px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;
+ background:linear-gradient(155deg,#223e35 0%,#122520 55%,#0d1a16 100%);border:1px solid #d8b87144;
+ box-shadow:0 30px 60px #0009,inset 0 1px 0 #ffffff22,inset 0 -20px 40px #0005;transition:opacity .3s,filter .3s}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,#ffffff1c,transparent 40%);pointer-events:none}
+.tile.est{background:linear-gradient(155deg,#2c2a22 0%,#1a1913 60%,#121109 100%)}
+.tile .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(160deg,#f6e2ac,#b8893f);box-shadow:0 10px 24px #0008,inset 0 2px 0 #fff9,inset 0 -3px 0 #0003;margin-bottom:16px}
+.tile .ic svg{width:34px;height:34px}
+.tile .mo{font:900 44px/1 "Noto Serif KR",serif}
+.tile .dy{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.tile h3{font-size:17px;line-height:1.35;margin:0 0 8px}
+.tile .pl{color:var(--mute);font-size:13px;margin-top:auto}
+.tile .tag{position:absolute;top:18px;right:18px;font-size:12px;color:var(--gold2);border:1px solid #d8b87188;border-radius:999px;padding:2px 10px}
+.tile.front{border-color:var(--gold);box-shadow:0 40px 80px #000b,0 0 50px #d8b87133,inset 0 1px 0 #ffffff33}
+.floor{position:absolute;left:50%;bottom:20px;width:70%;height:40px;transform:translateX(-50%);background:radial-gradient(ellipse at center,#d8b8712b,transparent 70%);filter:blur(6px)}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
+.ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid #d8b87188;background:#0f1c18;color:var(--gold2);font-size:20px;cursor:pointer}
+.ctrl button:hover{background:#1a2f28}
+.pick{max-width:720px;margin:26px auto 0;text-align:center;min-height:120px}
+.pick h3{font-size:24px;margin-bottom:6px}
+.pick p{color:var(--mute);margin:0 0 14px}
+.pick a{color:var(--gold2)}
+details.all{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+details.all summary{cursor:pointer;color:var(--gold2);padding:10px 0;font-size:16px}
+#list .row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff10}
+#list b{color:var(--gold);font-weight:500}
+#list h3{margin:0;font-size:16px}
+#list p{margin:0;color:var(--mute);font-size:14px}
+#list a{color:var(--gold2);font-size:14px;padding:10px 0}
+.est-b{font-size:11px;border:1px solid var(--gold);border-radius:6px;padding:0 6px;margin-left:6px}
+.dl .card{display:flex;flex-direction:column;gap:10px}
+.dl .card .btn{align-self:flex-start;margin-top:auto}
+.meta{color:var(--mute);font-size:14px}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}.hero{padding-top:40px}.art{transform:none}nav .w{gap:14px}nav a:not(.logo){font-size:14px}.stage{height:400px}.tile{height:300px}}
+@media(max-width:640px){nav .w{flex-wrap:nowrap;gap:12px}.logo small{display:none}nav a:not(.logo){font-size:13px;white-space:nowrap}#list .row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo press" href="#top"><span class="gold">피아노길</span><small>PIANOGIL</small></a>
+  <a class="press" href="#news">콩쿠르</a><a class="press" href="#lessons">레슨</a><a class="press" href="#features">기능</a><a class="press" href="#download">출시 안내</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+  <div>
+    <p class="kicker">피아노 연습실 · 레슨 · 콩쿠르</p>
+    <h1>악보를 넣으면,<br><span class="gold">피아노가 길을 따라갑니다</span></h1>
+    <p>PDF 악보를 한 번 인식해 두면, 연주하는 음을 듣고 지금 칠 곳을 악보 위에 표시합니다. 페이지를 넘기거나 위치를 찾느라 멈추지 않아도 됩니다.</p>
+    <div class="btns"><a class="btn press" href="#news">콩쿠르 일정 보기</a><a class="btn o press" href="#features">앱 소개</a></div>
+  </div>
+  <div class="art" aria-label="악보 위 초록 커서가 다음 음을 가리키고, 아래 건반에서 그 음이 눌린 그림">
+    <svg viewBox="0 0 520 300" role="img">
+      <g stroke="#2b4a43" stroke-width="1.4">
+        <path d="M20 40h480M20 52h480M20 64h480M20 76h480M20 88h480"/>
+        <path d="M20 130h480M20 142h480M20 154h480M20 166h480M20 178h480"/>
+        <path d="M20 40v138M140 40v138M260 40v138M380 40v138M500 40v138"/>
+      </g>
+      <text x="24" y="86" font-size="60" fill="#2b4a43" font-family="serif">𝄞</text>
+      <text x="24" y="168" font-size="40" fill="#2b4a43" font-family="serif">𝄢</text>
+      <rect x="196" y="28" width="26" height="160" rx="6" fill="#c79b4f" opacity=".25"/>
+      <g fill="#173a33">
+        <ellipse cx="90" cy="88" rx="7" ry="5.5"/><ellipse cx="115" cy="82" rx="7" ry="5.5"/>
+        <ellipse cx="165" cy="76" rx="7" ry="5.5"/><ellipse cx="185" cy="70" rx="7" ry="5.5"/>
+        <ellipse cx="235" cy="58" rx="7" ry="5.5"/><ellipse cx="285" cy="64" rx="7" ry="5.5"/>
+        <ellipse cx="310" cy="70" rx="7" ry="5.5"/><ellipse cx="345" cy="76" rx="7" ry="5.5"/>
+        <ellipse cx="410" cy="82" rx="7" ry="5.5"/><ellipse cx="450" cy="88" rx="7" ry="5.5"/>
+        <ellipse cx="90" cy="166" rx="7" ry="5.5"/><ellipse cx="165" cy="160" rx="7" ry="5.5"/>
+        <ellipse cx="285" cy="154" rx="7" ry="5.5"/><ellipse cx="410" cy="166" rx="7" ry="5.5"/>
+      </g>
+      <ellipse cx="209" cy="64" rx="8" ry="6" fill="#b8893f"/>
+      <ellipse cx="209" cy="154" rx="8" ry="6" fill="#b8893f"/>
+      <g id="keys"></g>
+      <text x="300" y="215" font-size="13" fill="#6b5a35" font-family="sans-serif">2마디 · 다음 음 표시 중</text>
+    </svg>
+  </div>
+</div></header>
+
+<section id="news"><div class="w">
+  <p class="kicker">국내 피아노 콩쿠르</p>
+  <h2>다가오는 <span class="gold">콩쿠르</span></h2>
+  <p class="lead">경연일 빠른 순으로 돌아갑니다. 옆으로 밀거나 화살표를 눌러 다음 콩쿠르를 앞으로 가져오세요. 카드를 누르면 자세한 안내가 열립니다.</p>
+  <div class="stage" id="stage" role="region" aria-label="콩쿠르 일정 회전 카드" tabindex="0">
+    <div class="ring" id="ring"></div>
+    <div class="floor"></div>
+  </div>
+  <div class="ctrl">
+    <button class="press" id="prev" aria-label="이전 콩쿠르">‹</button>
+    <button class="press" id="play" aria-label="자동 회전 멈춤">❚❚</button>
+    <button class="press" id="next" aria-label="다음 콩쿠르">›</button>
+  </div>
+  <div class="pick" id="pick" aria-live="polite"></div>
+  <details class="all"><summary>전체 일정 목록으로 보기</summary><div id="list"></div></details>
+  <p class="meta" style="margin-top:18px">2026년 12월 15일 기준. "예상"은 2027년 요강이 아직 나오지 않아 작년 일정으로 짐작한 것입니다. 접수 전에 꼭 주최 측 공지를 확인하세요.</p>
+</div></section>
+
+<section id="lessons"><div class="w">
+  <p class="kicker">Lesson</p>
+  <h2>피아노 <span class="gold">레슨</span> 안내</h2>
+  <p class="lead">피아노길 앱으로 집에서 연습하고, 레슨에서 함께 다듬습니다. 처음 배우는 분부터 콩쿠르를 준비하는 학생까지 수준에 맞춰 진행합니다.</p>
+  <div class="grid">
+    <div class="card"><b class="gold">기초</b><h3>기초 과정</h3><p>처음 시작하는 어린이·성인. 자세와 손 모양, 악보 읽기부터 차근차근 배웁니다.</p></div>
+    <div class="card"><b class="gold">향상</b><h3>실력 향상 과정</h3><p>체르니·소나티네 이상. 곡 해석과 테크닉을 다지고, 초견 연습을 앱으로 이어 갑니다.</p></div>
+    <div class="card"><b class="gold">무대</b><h3>콩쿠르·입시 과정</h3><p>대회와 입시 준비 학생. 지정곡 분석, 무대 연습, 대회 일정 관리까지 함께합니다.</p></div>
+  </div>
+  <div class="note"><b>레슨 문의</b> · 장소, 시간, 수강료, 연락처는 곧 안내합니다.</div>
+</div></section>
+
+<section id="features"><div class="w">
+  <p class="kicker">App</p>
+  <h2>연습에 필요한 것만 담았습니다</h2>
+  <p class="lead">피아노길은 초견과 반복 연습을 돕는 악보 연습실입니다. 인식, 따라가기, 기기 연결 세 가지에 집중합니다.</p>
+  <div class="grid">
+    <div class="card"><b class="gold">PDF</b><h3>악보 자동 인식</h3><p>PDF 악보 하나를 고르면 PC가 처음 한 번 음표를 읽어 디지털 악보로 바꿉니다. 다음부터는 저장된 결과를 바로 엽니다.</p></div>
+    <div class="card"><b class="gold">MIDI · 마이크</b><h3>연주 따라가기</h3><p>디지털 피아노를 USB로 연결하거나 마이크로 연주하면, 커서가 다음에 칠 음으로 움직입니다. 중간부터 쳐도 위치를 다시 찾습니다.</p></div>
+    <div class="card"><b class="gold">폰 · 태블릿</b><h3>휴대폰으로 보기</h3><p>Android 앱에서 PDF를 고르면 같은 Wi‑Fi의 PC가 인식해서 돌려줍니다. 화면에 표시된 6자리 코드로 연결합니다.</p></div>
+  </div>
+  <ol style="margin-top:56px">
+    <li><h3>PC에 설치</h3>Windows용 ZIP을 풀고 INSTALL.cmd를 실행합니다. 바탕화면에 피아노길 바로가기가 생깁니다.</li>
+    <li><h3>악보 열기</h3>PDF나 MusicXML 악보를 엽니다. PDF는 처음 한 번 인식하는 데 시간이 조금 걸립니다.</li>
+    <li><h3>연주하기</h3>MIDI 연결이나 마이크를 켜고 치면, 악보가 내 연주를 따라옵니다. 손을 골라 한 손씩 연습할 수도 있습니다.</li>
+  </ol>
+</div></section>
+
+<section class="dl" id="download"><div class="w">
+  <p class="kicker">Download</p>
+  <h2>곧 만나요</h2>
+  <p class="lead">앱을 마무리하고 있습니다. 출시되면 이곳에서 바로 내려받을 수 있습니다.</p>
+  <div class="grid">
+    <div class="card"><h3>Windows PC</h3><p class="meta">Windows 10 이상 64비트</p><p>PDF 인식 엔진과 실행에 필요한 프로그램을 한 번에 설치합니다.</p><span class="btn o" aria-disabled="true">곧 출시</span></div>
+    <div class="card"><h3>Android</h3><p class="meta">휴대폰과 태블릿</p><p>같은 Wi‑Fi의 PC와 연결해 휴대폰에서 악보를 보고 연습합니다.</p><span class="btn o" aria-disabled="true">곧 출시</span></div>
+  </div>
+</div></section>
+
+<footer><div class="w"><span>© 2026 피아노길 PIANOGIL</span><span>피아노 악보 연습실 · www.pianogil.com</span></div></footer>
+
+<script>{
+  // 건반 그림
+  const g=document.getElementById('keys'),y=230,w=520/14,blk=[0,1,3,4,5];let s='';
+  for(let i=0;i<14;i++)s+=`<rect x="${i*w}" y="${y}" width="${w-1}" height="70" rx="3" fill="${i==13||i==1?'#e2c47e':'#fff'}" stroke="#b9ab8c"/>`;
+  for(let o=0;o<2;o++)for(const b of blk)s+=`<rect x="${(o*7+b+1)*w-w*.3}" y="${y}" width="${w*.6}" height="42" rx="2" fill="#1a1510"/>`;
+  g.innerHTML=s;
+
+  // 햅틱: 지원 기기(안드로이드 등)에서 짧게 진동
+  const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+  document.addEventListener('pointerdown',e=>{const p=e.target.closest('.press');if(p){buzz(10);p.classList.add('down')}});
+  document.addEventListener('pointerup',()=>document.querySelectorAll('.press.down').forEach(p=>p.classList.remove('down')));
+  document.addEventListener('pointercancel',()=>document.querySelectorAll('.press.down').forEach(p=>p.classList.remove('down')));
+
+  // 콩쿠르: [경연일, 월 표시, 콩쿠르, 접수 마감, 장소, 참가 대상, 링크, 예상]  — 경연일 빠른 순
+  const news=[
+    ['2026.12.19','12','카롤 시마노프스키 국제음악콩쿠르','12.17','양산·부산·서울','','conguid.com/competitions/xBCu1UHxVJhwECxlMMvr'],
+    ['2026.12.19','12','2026 라이징스타 콩쿠르','12.17','서울 서초아트센터','','conguid.com/competitions/mW27qiC9dDa2pF8aey03'],
+    ['2026.12.19 · 매월','12','브릴리언트 인터내셔널 뮤직 콩쿠르 (1.23·2.20·3.27·4.24·5.22)','회차 3일 전','경기 성결대 홍대실홀','유아~성인, 비전공 가능','brilliantmusic.co.kr'],
+    ['2026.12.26','12','VMP 전국음악 콩쿨대상전','12.23','서울 스타인웨이홀·코스모스홀','','vmp.co.kr'],
+    ['2026.12.26','12','2026 뮤직아티스트 콩쿠르','12.22','경기 고양 여성회관','','artstage.co.kr'],
+    ['2027.1.9','1','2027 빈국제음악콩쿠르 (평택)','12.30','평택북부문예회관','초등 이하~대학·일반','soriart-kr.netlify.app'],
+    ['2027.1.16','1','2027 전국 정상음악콩쿠르 (수원)','1.9','수원 AK아트홀','유치~고등, 일반(비전공)','jsmckorea.com'],
+    ['2027.1.16~6.19','1','2027 라이징스타 콩쿠르 (회차제)','회차 2일 전','서울 서초아트센터','유치~대학, 일반, 성인 비전공','citiphil.com'],
+    ['2027.1.23~6.12','1','시티필하모니오케스트라 전국음악콩쿠르 (회차제)','회차 2일 전','서울 서초아트센터','유치~대학, 일반, 아마추어','citiphil.com'],
+    ['2027.1.30','1','서울영아티스트 음악콩쿠르','1.27','서울 아트홀 봄','유치~대학·일반','seoulyoungartist.com'],
+    ['2027.2.6','2','서울영아티스트 온라인 음악콩쿠르','','온라인(영상)','','seoulyoungartist.com'],
+    ['2027.2.27','2','서울영아티스트 음악콩쿠르','2.24','서울 오유아트홀','유치~대학·일반','seoulyoungartist.com'],
+    ['2027.2.27','2','2027 뉴욕미래써밋 국제콩쿠르','2.17','서울 서초 SCC홀','초등~대학일반, 장애인·시니어부','soriart-kr.netlify.app'],
+    ['2027.3.6','3','2027 전국 정상음악콩쿠르 (군포)','2.27','군포시청소년수련관','유치~고등, 일반(비전공)','jsmckorea.com'],
+    ['2027.3.13','3','제3회 화성시 영아티스트 콩쿠르','3.7','화성 반석아트홀','유치~대학·일반, 성인 비전공','deutschmv.com'],
+    ['3월 하순','3','선 아트홀 피아노 콩쿠르','작년 2.28~3.18','서울 SCC 선아트홀','유치~일반','contestkorea.com',1],
+    ['2027.3~4월','3','제76회 이화경향음악콩쿠르','2월 중','서울','초~일반','business.khan.co.kr/ekconcours'],
+    ['~2027.4.15 회차제','4','서울예향뮤직콩쿠르','4.15','서울 영산양재홀 / 서울교대','','conguid.com/competitions/FzcZDISVe4zHyJqAfJDa'],
+    ['5월 중순','5','세계일보 음악콩쿠르','작년 3.23~4.27','서울','초4~고3','music.segye.com',1],
+    ['2027.5.29','5','2027 빈국제음악콩쿠르 · 서울','5.19','서울 서초 SCC홀','초등 이하~대학·일반','soriart-kr.netlify.app'],
+    ['5월 말','5','음악교육신문 대구지사 상반기 콩쿠르','작년 ~5.25','대구 음악창작소','유치~일반, 비전공','contestkorea.com',1],
+    ['8~9월','8','동아주니어음악콩쿠르','작년 8월 초 공고','서울','초·중학생','donga.com',1],
+    ['9월','9','헨레 피아노 콩쿠르','작년 8.17~8.31','서울 SCC 선아트홀','초~일반, 아마추어','henle.kr',1],
+    ['9월','9','소년한국일보 음악콩쿠르','작년 8.4~9.8','서울','유아~중학생','kidshankook.kr',1],
+    ['9~10월','9','동아음악콩쿠르','작년 ~9.10','서울 (본선 예술의전당)','전공 성인 위주','donga.com/concours/music',1]
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const icon=`<svg viewBox="0 0 34 34"><rect x="3" y="9" width="28" height="18" rx="3" fill="#1b1407"/><g fill="#f6efe0">${[0,1,2,3,4,5,6].map(i=>`<rect x="${5+i*3.6}" y="11" width="3" height="14" rx=".6"/>`).join('')}</g><g fill="#1b1407">${[0,1,3,4,5].map(i=>`<rect x="${7.4+i*3.6}" y="11" width="2" height="8"/>`).join('')}</g><path d="M17 3l1.6 3.3 3.6.5-2.6 2.5.6 3.6L17 11.2l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#1b1407"/></svg>`;
+  const info=([d,m,n,dl,p,t,u,e])=>[p,t,dl&&'접수 마감 '+dl].filter(Boolean).map(esc).join(' · ');
+  document.getElementById('list').innerHTML=news.map(x=>`<div class="row"><b>${esc(x[0])}${x[7]?'<span class="est-b">예상</span>':''}</b><div><h3>${esc(x[2])}</h3><p>${info(x)}</p></div><a class="press" href="https://${esc(x[6])}" target="_blank" rel="noopener">공식 안내</a></div>`).join('');
+
+  const ring=document.getElementById('ring'),stage=document.getElementById('stage'),pick=document.getElementById('pick');
+  const N=news.length,step=360/N;
+  ring.innerHTML=news.map((x,i)=>`<div class="tile${x[7]?' est':''}" data-i="${i}">${x[7]?'<span class="tag">예상</span>':''}<div class="ic">${icon}</div><div class="mo gold">${esc(x[1])}월</div><div class="dy">${esc(x[0])}</div><h3>${esc(x[2])}</h3><div class="pl">${esc(x[4])}</div></div>`).join('');
+  const tiles=[...ring.children];
+  let R=0,cw=0;
+  const layout=()=>{cw=innerWidth<640?190:230;R=Math.round((cw/2+10)/Math.tan(Math.PI/N));stage.style.setProperty('--cw',cw+'px');tiles.forEach((t,i)=>t.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`)};
+  layout();addEventListener('resize',layout);
+
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ang=0,vel=0,target=null,auto=!still,drag=null,front=-1,idle=0;
+  const playBtn=document.getElementById('play');
+  const setAuto=v=>{auto=v;playBtn.textContent=v?'❚❚':'▶';playBtn.setAttribute('aria-label',v?'자동 회전 멈춤':'자동 회전 시작')};
+  setAuto(auto);
+  const show=i=>{const x=news[i];pick.innerHTML=`<h3>${esc(x[2])}${x[7]?' <span class="est-b">예상</span>':''}</h3><p>${esc(x[0])} · ${info(x)}</p><a class="press" href="https://${esc(x[6])}" target="_blank" rel="noopener">공식 안내 보기 ›</a>`};
+  const goTo=i=>{target=-i*step;idle=performance.now()};
+  const near=()=>Math.round(-ang/step);
+  const tick=t=>{
+    if(drag==null){
+      if(target!=null){ang+=(target-ang)*.12;if(Math.abs(target-ang)<.05){ang=target;target=null}}
+      else if(Math.abs(vel)>.02){ang+=vel;vel*=.94;if(Math.abs(vel)<.25){target=near()*-step;vel=0}}
+      else if(auto&&t-idle>2500){ang-=.06}
+    }
+    ring.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;
+    const f=((near()%N)+N)%N;
+    if(f!==front){if(front>=0)buzz(6);front=f;tiles.forEach((el,i)=>el.classList.toggle('front',i===f));show(f)}
+    // 뒤로 갈수록 흐리게
+    tiles.forEach((el,i)=>{const d=Math.abs((((i*step+ang)%360)+540)%360-180);el.style.filter=d>30?`brightness(${Math.max(.4,1-(d-30)/100)})`:''});
+    requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+
+  let lastX=0,lastT=0,moved=0;
+  stage.addEventListener('pointerdown',e=>{drag=e.clientX;lastX=e.clientX;lastT=performance.now();vel=0;target=null;moved=0;stage.classList.add('drag');stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',e=>{if(drag==null)return;const dx=e.clientX-lastX,now=performance.now();ang+=dx*.25;moved+=Math.abs(dx);vel=dx*.25*Math.min(1,16/Math.max(1,now-lastT));lastX=e.clientX;lastT=now});
+  const end=e=>{if(drag==null)return;drag=null;stage.classList.remove('drag');idle=performance.now();
+    if(moved<6){const t=e.target.closest&&e.target.closest('.tile');if(t){const i=+t.dataset.i;buzz(12);if(i===front)window.open('https://'+news[i][6],'_blank','noopener');else goTo(near()+(((i-front)%N+N+Math.floor(N/2))%N-Math.floor(N/2)))}}
+    else if(Math.abs(vel)<.25)target=near()*-step};
+  stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+  const by=d=>{goTo(near()+d);buzz(10)};
+  document.getElementById('next').onclick=()=>by(1);
+  document.getElementById('prev').onclick=()=>by(-1);
+  playBtn.onclick=()=>setAuto(!auto);
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){by(1);e.preventDefault()}if(e.key==='ArrowLeft'){by(-1);e.preventDefault()}});
+}</script>
+</body>
+</html>
