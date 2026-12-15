@@ -73,6 +73,22 @@ ol li::before{content:counter(s);display:block;font:900 46px "Noto Serif KR",ser
 .tile h3{font-size:17px;line-height:1.35;margin:0 0 8px}
 .tile .pl{color:var(--mute);font-size:13px;margin-top:auto}
 .tile .tag{position:absolute;top:18px;right:18px;font-size:12px;color:var(--gold2);border:1px solid #d8b87188;border-radius:999px;padding:2px 10px}
+.tile{transform:rotateY(var(--a)) translateZ(var(--r));transition:transform .35s cubic-bezier(.2,.8,.3,1.2),box-shadow .35s,border-color .35s,filter .3s;cursor:pointer}
+@media(hover:hover){.tile:hover{transform:rotateY(var(--a)) translateZ(calc(var(--r) + 70px)) translateY(-14px) scale(1.1);border-color:var(--gold2);box-shadow:0 50px 90px #000c,0 0 60px #d8b87155,inset 0 1px 0 #ffffff44;filter:none!important;z-index:2}
+.tile:hover .ic{transform:translateY(-4px) rotate(-6deg)}}
+.tile .ic{transition:transform .35s}
+dialog{border:1px solid var(--gold);border-radius:24px;padding:0;background:linear-gradient(160deg,#1b322b,#0e1a16);color:var(--ink);width:min(560px,92vw);box-shadow:0 40px 120px #000}
+dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes pop{from{transform:scale(.85) translateY(20px);opacity:0}}
+.dlg{padding:30px 28px 26px;position:relative}
+.dlg .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(160deg,#f6e2ac,#b8893f);box-shadow:0 10px 24px #0008,inset 0 2px 0 #fff9;margin-bottom:14px}
+.dlg .ic svg{width:34px;height:34px}
+.dlg h3{font-size:24px;margin:0 0 16px}
+.dlg dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px 14px;margin:0 0 22px}
+.dlg dt{color:var(--gold);font-size:14px}.dlg dd{margin:0}
+.dlg .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #d8b87166;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.dlg .warn{font-size:13px;color:var(--gold2);border:1px solid #d8b87166;border-radius:12px;padding:10px 14px;margin:-8px 0 20px}
 .tile.front{border-color:var(--gold);box-shadow:0 40px 80px #000b,0 0 50px #d8b87133,inset 0 1px 0 #ffffff33}
 .floor{position:absolute;left:50%;bottom:20px;width:70%;height:40px;transform:translateX(-50%);background:radial-gradient(ellipse at center,#d8b8712b,transparent 70%);filter:blur(6px)}
 .ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
@@ -81,7 +97,7 @@ ol li::before{content:counter(s);display:block;font:900 46px "Noto Serif KR",ser
 .pick{max-width:720px;margin:26px auto 0;text-align:center;min-height:120px}
 .pick h3{font-size:24px;margin-bottom:6px}
 .pick p{color:var(--mute);margin:0 0 14px}
-.pick a{color:var(--gold2)}
+.pick .btn{margin:0 4px 8px}
 details.all{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
 details.all summary{cursor:pointer;color:var(--gold2);padding:10px 0;font-size:16px}
 #list .row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff10}
@@ -154,6 +170,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <button class="press" id="next" aria-label="다음 콩쿠르">›</button>
   </div>
   <div class="pick" id="pick" aria-live="polite"></div>
+  <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
   <details class="all"><summary>전체 일정 목록으로 보기</summary><div id="list"></div></details>
   <p class="meta" style="margin-top:18px">2026년 12월 15일 기준. "예상"은 2027년 요강이 아직 나오지 않아 작년 일정으로 짐작한 것입니다. 접수 전에 꼭 주최 측 공지를 확인하세요.</p>
 </div></section>
@@ -249,7 +266,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   ring.innerHTML=news.map((x,i)=>`<div class="tile${x[7]?' est':''}" data-i="${i}">${x[7]?'<span class="tag">예상</span>':''}<div class="ic">${icon}</div><div class="mo gold">${esc(x[1])}월</div><div class="dy">${esc(x[0])}</div><h3>${esc(x[2])}</h3><div class="pl">${esc(x[4])}</div></div>`).join('');
   const tiles=[...ring.children];
   let R=0,cw=0;
-  const layout=()=>{cw=innerWidth<640?190:230;R=Math.round((cw/2+10)/Math.tan(Math.PI/N));stage.style.setProperty('--cw',cw+'px');tiles.forEach((t,i)=>t.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`)};
+  const layout=()=>{cw=innerWidth<640?190:230;R=Math.round((cw/2+10)/Math.tan(Math.PI/N));stage.style.setProperty('--cw',cw+'px');tiles.forEach((t,i)=>{t.style.setProperty('--a',i*step+'deg');t.style.setProperty('--r',R+'px')})};
   layout();addEventListener('resize',layout);
 
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -257,14 +274,14 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   const playBtn=document.getElementById('play');
   const setAuto=v=>{auto=v;playBtn.textContent=v?'❚❚':'▶';playBtn.setAttribute('aria-label',v?'자동 회전 멈춤':'자동 회전 시작')};
   setAuto(auto);
-  const show=i=>{const x=news[i];pick.innerHTML=`<h3>${esc(x[2])}${x[7]?' <span class="est-b">예상</span>':''}</h3><p>${esc(x[0])} · ${info(x)}</p><a class="press" href="https://${esc(x[6])}" target="_blank" rel="noopener">공식 안내 보기 ›</a>`};
+  const show=i=>{const x=news[i];pick.innerHTML=`<h3>${esc(x[2])}${x[7]?' <span class="est-b">예상</span>':''}</h3><p>${esc(x[0])} · ${info(x)}</p><button class="btn o press more">자세히 보기</button> <a class="btn press" href="https://${esc(x[6])}" target="_blank" rel="noopener">공식 웹사이트 ›</a>`};
   const goTo=i=>{target=-i*step;idle=performance.now()};
   const near=()=>Math.round(-ang/step);
   const tick=t=>{
     if(drag==null){
       if(target!=null){ang+=(target-ang)*.12;if(Math.abs(target-ang)<.05){ang=target;target=null}}
       else if(Math.abs(vel)>.02){ang+=vel;vel*=.94;if(Math.abs(vel)<.25){target=near()*-step;vel=0}}
-      else if(auto&&t-idle>2500){ang-=.06}
+      else if(auto&&!hovering&&t-idle>2500){ang-=.06}
     }
     ring.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;
     const f=((near()%N)+N)%N;
@@ -275,10 +292,21 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   requestAnimationFrame(tick);
 
   let lastX=0,lastT=0,moved=0;
-  stage.addEventListener('pointerdown',e=>{drag=e.clientX;lastX=e.clientX;lastT=performance.now();vel=0;target=null;moved=0;stage.classList.add('drag');stage.setPointerCapture(e.pointerId)});
+  // 카드 상세 창
+  const dlg=document.getElementById('dlg'),body=document.getElementById('dlgBody');
+  const openInfo=i=>{const [d,m,n,dl,p,t,u,e]=news[i];
+    const rows=[['경연일',d],['접수 마감',dl],['장소',p],['참가 대상',t],['공식 사이트',u]].filter(r=>r[1]);
+    body.innerHTML=`<button class="x press" aria-label="닫기">✕</button><div class="ic">${icon}</div><h3>${esc(n)}</h3>${e?'<p class="warn">2027년 요강이 아직 나오지 않아 작년 일정으로 짐작한 일정입니다. 공식 공지를 꼭 확인하세요.</p>':''}<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><a class="btn press" href="https://${esc(u)}" target="_blank" rel="noopener">공식 웹사이트 바로가기 ›</a>`;
+    body.querySelector('.x').onclick=()=>dlg.close();
+    dlg.showModal();buzz(15)};
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  document.getElementById('pick').addEventListener('click',e=>{if(e.target.closest('.more')){e.preventDefault();openInfo(front)}});
+  let hovering=false;ring.addEventListener('pointerover',()=>hovering=true);ring.addEventListener('pointerout',()=>hovering=false);
+  let downTile=null;
+  stage.addEventListener('pointerdown',e=>{downTile=e.target.closest('.tile');drag=e.clientX;lastX=e.clientX;lastT=performance.now();vel=0;target=null;moved=0;stage.classList.add('drag');stage.setPointerCapture(e.pointerId)});
   stage.addEventListener('pointermove',e=>{if(drag==null)return;const dx=e.clientX-lastX,now=performance.now();ang+=dx*.25;moved+=Math.abs(dx);vel=dx*.25*Math.min(1,16/Math.max(1,now-lastT));lastX=e.clientX;lastT=now});
   const end=e=>{if(drag==null)return;drag=null;stage.classList.remove('drag');idle=performance.now();
-    if(moved<6){const t=e.target.closest&&e.target.closest('.tile');if(t){const i=+t.dataset.i;buzz(12);if(i===front)window.open('https://'+news[i][6],'_blank','noopener');else goTo(near()+(((i-front)%N+N+Math.floor(N/2))%N-Math.floor(N/2)))}}
+    if(moved<6){if(downTile){const i=+downTile.dataset.i;if(i!==front)goTo(near()+(((i-front)%N+N+Math.floor(N/2))%N-Math.floor(N/2)));openInfo(i)}}
     else if(Math.abs(vel)<.25)target=near()*-step};
   stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
   const by=d=>{goTo(near()+d);buzz(10)};
