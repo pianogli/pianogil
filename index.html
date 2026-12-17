@@ -120,6 +120,11 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 /* 선생님 섹션 */
 .tch ol li{border-top:0;padding-top:0;color:inherit}.tch ol li::before{content:none}
 .tch .path li{padding:24px 18px}
+.tch .path li{cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}.tch .path li:hover{transform:translateY(-4px);border-color:var(--gold2);box-shadow:0 16px 34px #000a}
+.tch .path li .more{display:block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--gold2)}
+.path-hint{font-size:13.5px;color:var(--mute);text-align:center;margin:14px 0 0}
+#pathDlg small{color:var(--gold);font-size:13px;letter-spacing:.05em}#pathDlg h3{margin:6px 0 14px}#pathDlg p{color:var(--ink);line-height:1.75;margin:0 0 10px}#pathDlg .btns{margin-top:18px}
+
 .tch .path b,.tch .tl b{color:var(--ink)}
 .tch{position:relative;overflow:hidden;padding:120px 0 110px;background:radial-gradient(ellipse 60% 50% at 20% 10%,#22423a 0,transparent 70%),radial-gradient(ellipse 50% 40% at 90% 80%,#2c2412 0,transparent 70%),#07100d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .keysbg{position:absolute;inset:auto 0 0 0;height:46%;opacity:.07;background:repeating-linear-gradient(90deg,#fff 0 46px,#000 46px 48px);mask-image:linear-gradient(transparent,#000)}
@@ -551,6 +556,15 @@ html[data-p=home] .hero .w{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr
         <li><em>03</em><b>콩쿠르 · 호남예술제</b><small>곡 해석 · 무대 연습</small></li>
         <li><em>04</em><b>예중 · 예고 · 음대 · 해외</b><small>입시 레퍼토리와 오디션</small></li>
       </ol>
+      <p class="path-hint">각 과정을 누르면 자세한 안내가 열려요</p>
+      <dialog id="pathDlg"><div class="dlg"><button class="x" aria-label="닫기">✕</button><div id="pathBody"></div>
+        <div class="btns"><a class="btn press" href="https://pf.kakao.com/_AQqDX/chat" target="_blank" rel="noopener">이 과정 상담하기</a><a class="btn o press" href="tel:062-511-1288">062-511-1288</a></div></div></dialog>
+      <template id="pathInfo">
+        <div><small>01 · 초등 1~3학년</small><h3>저학년 스페셜 오디션</h3><p>자유곡 1곡이면 됩니다. 악보 없이 쳐도, 짧아도 괜찮아요.</p><p>오디션을 본 뒤 상담에서 아이에게 맞는 수업 계획을 안내합니다.</p></div>
+        <div><small>02 · 초등 4학년부터</small><h3>예술중학교 준비반</h3><p>주 1회 단체 수업과 개인 레슨을 함께 합니다.</p><p>학년별 소그룹으로 그랜드피아노 네 대에서 함께 배운 뒤, 개별 연습과 개인 지도를 이어 갑니다. 집에서는 피아노길 앱으로 연습을 이어 갑니다.</p></div>
+        <div><small>03 · 콩쿠르 준비</small><h3>콩쿠르 · 호남예술제</h3><p>곡 해석과 무대 연습으로 콩쿠르와 호남예술제를 준비합니다.</p><p>호남예술제 2024에는 1월에 시작한 짧은 대비반에서 4명이 나가 금상 2명, 은상 2명을 받았습니다.</p><p>함께 배운 에튀드로 쇼팽 · 생상스 에튀드 전곡 독주회 무대까지 이어 갑니다.</p></div>
+        <div><small>04 · 입시와 유학</small><h3>예중 · 예고 · 음대 · 해외</h3><p>입시 레퍼토리와 오디션을 준비합니다.</p><p>제자 고성준은 미국 콜번 스쿨 뮤직 아카데미 피아노 전공에 합격했고, 한예종 한국예술영재교육원 원장상을 받았습니다.</p></div>
+      </template>
       <div class="btns"><a class="btn press" href="https://pf.kakao.com/_AQqDX/chat" target="_blank" rel="noopener">상담 · 오디션 신청</a><a class="btn o press" href="tel:062-511-1288">062-511-1288</a></div>
     </div>
   </div>
@@ -787,5 +801,8 @@ html[data-p=home] .hero .w{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr
     if(G.includes(h)||g==='home')scrollTo(0,0);else{el.scrollIntoView();setTimeout(()=>el.scrollIntoView(),600)}};
   addEventListener('hashchange',go);go();
 }</script>
+<script>{const d=document.getElementById('pathDlg'),body=document.getElementById('pathBody'),info=document.getElementById('pathInfo').content.children;
+document.querySelectorAll('.tch .path li').forEach((li,i)=>{li.tabIndex=0;li.insertAdjacentHTML('beforeend','<span class="more">자세히 보기 +</span>');li.setAttribute('role','button');const open=()=>{body.replaceChildren(info[i].cloneNode(true));d.showModal()};li.addEventListener('click',open);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}</script>
 </body>
 </html>
