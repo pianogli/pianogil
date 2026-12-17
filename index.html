@@ -312,10 +312,28 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 #friends h2{font-size:clamp(25px,4vw,40px)}#friends h3{font-size:clamp(21px,3vw,30px);margin-top:32px}#friends h4{font-size:19px;margin:6px 0}
 #friends .posters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#friends .posters img{height:180px;object-fit:contain;background:#e8dece;display:block;filter:none;margin-bottom:8px}#friends .posters a{font-size:15px}
 @media(max-width:660px){#friends .posters{grid-template-columns:1fr 1fr}#friends .posters img{height:135px}#friends{padding:36px 18px}}
-#friends h2{opacity:1!important;transform:none!important;transition:none!important;text-wrap:balance}#friends h3{text-wrap:balance}</style>
+#friends h2{opacity:1!important;transform:none!important;transition:none!important;text-wrap:balance}#friends h3{text-wrap:balance}
+#friends .support-intro{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-block:1px solid #bca58a;padding:16px 0 16px;font-weight:500}
+#friends .support-intro a{color:#76371e;text-decoration:underline;text-underline-offset:5px}
+#friends #support{scroll-margin-top:84px;margin:42px auto 28px;background:#faf6ed;border-top:4px solid #945333}
+#support .letter-body{padding:clamp(22px,5vw,54px)}
+#friends #support h3{font:700 clamp(24px,3.1vw,36px)/1.48 "Noto Serif KR",serif;margin:12px 0 24px;letter-spacing:-.045em}
+#support p{margin:0 0 1em}
+#support .letter-body p{max-width:41em}
+#support .letter-body strong{color:#793c24;font-weight:700}
+#support .letter-body .signature{margin:24px 0 0 auto;text-align:right;font-family:"Noto Serif KR",serif;font-weight:700}
+#support .giving{padding:clamp(22px,4vw,42px);background:#243e36;color:#fff9ee;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}
+#friends #support h4{font-size:21px;line-height:1.5;color:#ffdbb7;margin:0 0 10px}
+#support .giving p{margin:0;font-size:16px}
+#friends #support a{display:inline-block;text-align:center;background:#ffe1bf;color:#38241b;padding:14px 22px;border-radius:32px;text-decoration:none}
+#friends #support a:hover{background:white}
+#friends #support a:focus-visible{outline:3px solid white;outline-offset:5px}
+@media(max-width:760px){#support .giving{grid-template-columns:1fr;gap:18px}#friends #support a{justify-self:start}#friends .support-intro{gap:6px}}
+</style>
 <section id="friends">
 <p class="k">PIANOGIL · 피아노길의 벗들</p>
 <h2>피아노길의 벗들을 모십니다</h2>
+<div class="support-intro"><span>광주의 아이들이 수업료 걱정 없이 피아노를 배울 수 있도록</span><a href="#support">정기후원으로 함께하기 ↓</a></div>
 <img src="img/nec/group-piano-clean.webp" alt="피아노길 스튜디오의 그랜드피아노 다섯 대" >
 <p>음악회가 끝나고도 나누고 싶은 이야기가 있으셨나요? 무대에서 내려오면 묻고 싶습니다. “어느 대목이 가장 오래 마음에 남으셨어요?” 그 곡을 처음 들었던 날의 이야기를 들려주세요. 저도 무대에서 못다 한 이야기를 꺼내 놓겠습니다.</p><p>그래서 1월부터 그랜드피아노 다섯 대가 있는 제 스튜디오에서 정기 모임을 시작합니다.  듣고 싶은 날에는 편히 앉아 듣다가 가세요. — 피아니스트 박의혁</p>
 <h3>2027년 1월 참여 안내</h3>
@@ -327,9 +345,26 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <p><b>성인 클래스 〈일깨움〉</b> · 처음 배우거나 다시 시작하는 분을 위한 별도 수업입니다.</p>
 <h3>박의혁 지도 학생</h3>
 <p><b>고성준</b> · 미국 콜번 스쿨 뮤직 아카데미 피아노 전공 합격, 한예종 한국예술영재교육원 원장상 수상(2024년 1월)</p><div class="posters"><a target="_blank" rel="noopener" href="https://youtu.be/HKO8G6N9Usg"><img src="img/nec/chopin-recital.webp" alt="고성준 쇼팽 에튀드 전곡 독주회 포스터">고성준 · 영상 보기 ↗<br><small>쇼팽 에튀드 전곡 독주회</small></a><a target="_blank" rel="noopener" href="https://youtu.be/mmjJ6K9vmJ0"><img src="img/nec/saint-saens-recital.webp" alt="고성준 생상스 에튀드 전곡 독주회 포스터">고성준 · 영상 보기 ↗<br><small>생상스 에튀드 전곡 독주회</small></a><a target="_blank" rel="noopener" href="https://youtu.be/D3EjSYFYRCM"><img src="img/nec/yang-recital.webp" alt="양채원 쇼팽과 슈만의 에튀드 독주회 포스터">양채원 · 영상 보기 ↗<br><small>쇼팽과 슈만의 에튀드 독주회</small></a><a target="_blank" rel="noopener" href="https://youtu.be/xmamMlUFBn8"><img src="img/nec/kim-recital.webp" alt="김채윤 2026 판타지아 영 아티스트 독주회 포스터">김채윤 · 영상 보기 ↗<br><small>2026 판타지아 영 아티스트 독주회</small></a></div>
-<h3>여러분의 후원이 내일의 피아니스트를 키웁니다</h3>
-<p>광주에서 영재 아카데미를 운영하며 무료 수업도 열었지만, 그 배움을 해마다 이어가는 일이 더 어려웠습니다. 제 꿈은 가정 형편에 관계없이 아이들이 음악을 배울 수 있도록 영재 아카데미의 모든 수업을 무료로 여는 것입니다. 정기후원은 아이들의 수업과 연주 무대, 피아노길의 음악 모임에 소중히 쓰겠습니다.</p>
-<p>카카오톡 상담에 ‘음악 모임’, ‘아카데미’, ‘피아노 세미나’, ‘일깨움’ 또는 ‘정기후원’ 중 관심 있는 내용을 남겨 주세요.</p>
+<article id="support" aria-labelledby="support-title">
+  <div class="letter-body">
+    <div class="k">피아니스트 박의혁이 드리는 편지</div>
+    <h3 id="support-title">여러분의 후원이<br>내일의 피아니스트를 키웁니다</h3>
+    <p>아이와 한 곡을 마치고 나면 벌써 다음에 함께 칠 곡이 떠오릅니다. 그때 제가 아이에게 망설임 없이 해 주고 싶은 말이 있습니다. <strong>“다음 주에도 이 시간에 만나자.”</strong></p>
+    <p>광주에서 영재 아카데미를 운영하며 무료로 아이들을 가르친 적이 있습니다. 하지만 매주 지도할 시간을 내고, 연습할 공간과 무대를 마련하는 비용까지 혼자 감당하며 수업을 해마다 이어가기는 어려웠습니다.</p>
+    <p>제 꿈은 <strong>피아노길 영재 아카데미의 모든 수업을 무료로 여는 것</strong>입니다. 가정 형편 때문에 아이가 이제 막 좋아하게 된 곡을 중간에 내려놓지 않도록 말입니다.</p>
+    <p>이 꿈을 위해 정기후원을 부탁드립니다. 작은 후원도 매달 이어지면 다음 수업을 준비하고, 한 학기 동안 아이들과 공부할 곡을 고르고, 그 곡을 들려드릴 연주회까지 미리 계획할 수 있습니다.</p>
+    <p>보내주신 후원금은 아이들의 수업과 연습 공간 운영, 학생들의 연주 무대와 피아노길 음악 모임을 위해 소중히 쓰겠습니다.</p>
+    <p>언젠가 한 아이가 첫 독주회 무대에 올라 인사를 건넬 때, 그 배움을 함께 지켜 주신 여러분과 나란히 앉아 박수를 보내고 싶습니다.</p>
+    <p class="signature">피아니스트 박의혁 드림</p>
+  </div>
+  <div class="giving">
+    <div><h4>아이들의 다음 수업을 함께 열어 주세요</h4>
+    <p>카카오톡에 <b>“정기후원 안내를 받고 싶어요”</b>라고 남겨 주세요. 참여 방법을 안내해 드립니다. 한 번만 후원하고 싶으신 분도 편하게 문의해 주세요.</p></div>
+    <a href="https://pf.kakao.com/_AQqDX/chat" target="_blank" rel="noopener">카카오톡으로 후원 문의하기 ↗</a>
+  </div>
+  </div>
+</article>
+<p>모임이나 수업이 궁금하시면 카카오톡 상담에 ‘음악 모임’, ‘아카데미’, ‘피아노 세미나’, ‘일깨움’ 중 관심 있는 내용을 남겨 주세요.</p>
 <div><a class="c" href="https://pf.kakao.com/_AQqDX/chat" target="_blank" rel="noopener">카카오톡 상담</a></div>
 </section>
 <section class="tch" id="teacher">
